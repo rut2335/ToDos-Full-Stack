@@ -1,0 +1,25 @@
+<div style="max-width: 500px; margin: 30px auto; font-family: Arial; direction: rtl;">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+  <button (click)="onLogout()" style="color: grey; border: 1px solid #ccc; padding: 5px 10px; cursor: pointer;">התנתק</button>
+</div>
+  <h2>המשימות שלי ✅</h2>
+
+  <div style="margin-bottom: 20px;">
+    <input type="text" [(ngModel)]="newTaskTitle" placeholder="מה יש לעשות?" style="padding: 8px; width: 70%;">
+    <button (click)="addNewTask()" style="padding: 8px; cursor: pointer;">הוסף</button>
+  </div>
+
+  <ul style="list-style: none; padding: 0;">
+    @for (task of tasks; track task.id) {
+      <li style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+        <div style="display: flex; align-items: center;">
+          <input type="checkbox" [checked]="task.isCompleted" (change)="toggleStatus(task)">
+          <span [style.text-decoration]="task.isCompleted ? 'line-through' : 'none'" style="margin-right: 10px;">
+            {{ task.title }}
+          </span>
+        </div>
+        <button (click)="deleteTask(task.id)" style="color: red; border: none; background: none; cursor: pointer;">🗑️</button>
+      </li>
+    }
+  </ul>
+</div>
